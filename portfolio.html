@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — Akshita</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Poppins:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root{--cream:#FAF7F2;--beige:#F0E6D6;--warm-brown:#8B6F4E;--dark-brown:#5C4A32;--dusty-rose:#C4918A;--rose-light:#E8C4C0;--sage:#A3B18A;--sage-light:#DAD7CD;--dark-text:#2D2A26;--medium-text:#5A5651}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Poppins',sans-serif;background:var(--cream);color:var(--dark-text);overflow-x:hidden}
+        h1,h2,h3,h4,h5{font-family:'Playfair Display',serif}
+
+        .navbar{background:rgba(250,247,242,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(139,111,78,.1);padding:.8rem 0;transition:.4s}
+        .navbar.scrolled{box-shadow:0 4px 30px rgba(139,111,78,.08);padding:.5rem 0}
+        .navbar-brand{font-family:'Playfair Display',serif;font-weight:700;font-size:1.6rem;color:var(--dark-brown)!important;letter-spacing:2px}
+        .navbar-brand span{color:var(--dusty-rose)}
+        .nav-link{font-family:'Montserrat',sans-serif;color:var(--medium-text)!important;font-weight:500;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;padding:.5rem 1.2rem!important;position:relative;transition:.3s}
+        .nav-link::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--dusty-rose);transition:.3s}
+        .nav-link:hover,.nav-link.active{color:var(--dark-brown)!important}
+        .nav-link:hover::after,.nav-link.active::after{width:60%}
+        .navbar-toggler{border:1px solid var(--warm-brown);padding:.4rem .6rem}
+        .navbar-toggler-icon{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%238B6F4E' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e")}
+
+        .page-header{padding:10rem 0 5rem;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--cream),var(--beige) 50%,var(--sage-light))}
+        .page-header::before{content:'';position:absolute;top:-50%;left:-20%;width:500px;height:500px;background:radial-gradient(circle,var(--rose-light),transparent 70%);opacity:.4}
+        .page-header::after{content:'';position:absolute;bottom:-30%;right:-10%;width:400px;height:400px;background:radial-gradient(circle,var(--sage-light),transparent 70%);opacity:.5}
+        .page-header h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:700;color:var(--dark-brown);margin-bottom:1rem}
+        .page-header .crumb{font-family:'Montserrat',sans-serif;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--warm-brown)}
+        .page-header .crumb a{color:var(--dusty-rose);text-decoration:none}
+
+        .sec{padding:5rem 0}
+        .sec-title{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;color:var(--dark-brown);margin-bottom:.5rem}
+        .sec-line{width:50px;height:3px;background:var(--dusty-rose)}
+        .sec-line.c{margin:0 auto}
+
+        /* FILTER */
+        .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:3rem}
+        .fbtn{font-family:'Montserrat',sans-serif;font-size:.76rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:.55rem 1.3rem;border-radius:50px;border:1.5px solid rgba(139,111,78,.2);background:transparent;color:var(--warm-brown);cursor:pointer;transition:.3s}
+        .fbtn:hover,.fbtn.on{background:var(--warm-brown);color:#fff;border-color:var(--warm-brown);transform:translateY(-2px);box-shadow:0 5px 15px rgba(139,111,78,.2)}
+
+        /* CARDS */
+        .pcard{background:#fff;border-radius:20px;overflow:hidden;border:1px solid rgba(139,111,78,.06);box-shadow:0 4px 20px rgba(0,0,0,.04);transition:.5s cubic-bezier(.4,0,.2,1);height:100%;display:flex;flex-direction:column}
+        .pcard:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(139,111,78,.15)}
+        .pthumb{position:relative;width:100%;height:210px;overflow:hidden}
+        .pthumb .ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+        .pthumb .ph i{font-size:2.4rem;margin-bottom:.4rem;opacity:.6}
+        .pthumb .ph span{font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:.5}
+        .pthumb .ov{position:absolute;inset:0;background:rgba(92,74,50,.55);display:flex;align-items:center;justify-content:center;opacity:0;transition:.4s}
+        .pcard:hover .ov{opacity:1}
+        .ov-btn{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;color:var(--dark-brown);font-size:1.2rem;text-decoration:none;transition:.3s;transform:translateY(10px)}
+        .pcard:hover .ov-btn{transform:translateY(0)}
+        .ov-btn:hover{background:var(--dusty-rose);color:#fff}
+        .pbody{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+        .pbody .pcat{font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--dusty-rose);margin-bottom:.4rem}
+        .pbody h4{font-size:1.1rem;font-weight:700;color:var(--dark-brown);margin-bottom:.5rem}
+        .pbody p{font-size:.86rem;color:var(--medium-text);line-height:1.7;flex:1}
+        .plink{font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:600;color:var(--warm-brown);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;transition:.3s}
+        .plink:hover{color:var(--dusty-rose);gap:.7rem}
+
+        .cta{padding:5rem 0;background:linear-gradient(135deg,var(--beige),var(--sage-light))}
+        .btn-main{background:var(--warm-brown);color:#fff;border:none;padding:.8rem 2.2rem;font-family:'Montserrat',sans-serif;font-weight:600;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;border-radius:50px;transition:.4s;text-decoration:none;display:inline-block}
+        .btn-main:hover{background:var(--dark-brown);color:#fff;transform:translateY(-2px);box-shadow:0 8px 25px rgba(139,111,78,.3)}
+
+        .site-footer{background:var(--dark-brown);color:rgba(255,255,255,.8);padding:4rem 0 2rem}
+        .site-footer h5{color:#fff;font-size:1.2rem;margin-bottom:1.5rem}
+        .footer-links{list-style:none;padding:0}
+        .footer-links li{margin-bottom:.6rem}
+        .footer-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.9rem;transition:.3s;font-family:'Montserrat',sans-serif}
+        .footer-links a:hover{color:var(--rose-light);padding-left:5px}
+        .footer-social a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);font-size:1.1rem;margin-right:.5rem;transition:.3s;text-decoration:none}
+        .footer-social a:hover{background:var(--dusty-rose);color:#fff;transform:translateY(-3px)}
+        .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;margin-top:3rem}
+        .footer-bottom p{font-size:.85rem;color:rgba(255,255,255,.5);margin:0}
+
+        .reveal{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.4,0,.2,1)}
+        .reveal.active{opacity:1;transform:translateY(0)}
+        .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.35s}
+        .scroll-top{position:fixed;bottom:30px;right:30px;width:45px;height:45px;border-radius:50%;background:var(--warm-brown);color:#fff;border:none;font-size:1.2rem;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.4s;z-index:999;cursor:pointer}
+        .scroll-top.visible{opacity:1;visibility:visible}
+        .scroll-top:hover{background:var(--dark-brown);transform:translateY(-3px)}
+        .pi{transition:.35s}
+        .pi.hide{display:none}
+
+        @media(max-width:768px){.page-header{padding:8rem 0 3rem}.pthumb{height:170px}.sec{padding:3.5rem 0}}
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">A<span>.</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav align-items-center gap-1">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Me</a></li>
+                <li class="nav-item"><a class="nav-link active" href="portfolio.html">Portfolio</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="reveal">My Portfolio</h1>
+        <p class="crumb reveal d1"><a href="index.html">Home</a> &nbsp;/&nbsp; Portfolio</p>
+    </div>
+</section>
+
+<!-- ═══ PORTFOLIO GRID ═══ -->
+<section class="sec">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="sec-title reveal">Selected Works</h2>
+            <div class="sec-line c reveal d1" style="margin-bottom:1rem"></div>
+            <p class="reveal d2" style="color:var(--medium-text);max-width:580px;margin:0 auto;line-height:1.8">A curated collection of my creative projects spanning graphic design, animation, motion graphics, VFX, and more.</p>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filters reveal d2">
+            <button class="fbtn on" data-f="all">All</button>
+            <button class="fbtn" data-f="graphic-design">Graphic Design</button>
+            <button class="fbtn" data-f="sketching">Sketching</button>
+            <button class="fbtn" data-f="animation">Animation</button>
+            <button class="fbtn" data-f="video-editing">Video Editing</button>
+            <button class="fbtn" data-f="motion-graphics">Motion Graphics</button>
+            <button class="fbtn" data-f="vfx">VFX</button>
+            <button class="fbtn" data-f="freelance">Freelance</button>
+        </div>
+
+        <div class="row g-4" id="grid">
+
+            <!-- 1 -->
+            <div class="col-md-6 col-lg-4 pi reveal d1" data-cat="motion-graphics video-editing">
+                <div class="pcard">
+                    <div class="pthumb">
+                        <div class="ph" style="background:linear-gradient(135deg,var(--beige),var(--sage-light));color:var(--warm-brown)"><i class="bi bi-play-circle"></i><span>Motion Graphics</span></div>
+                        <div class="ov"><a href="https://drive.google.com/file/d/1i3o9_PSyKDnSw_AWek-OD2GpTmufWRFQ/view?usp=drive_link" target="_blank" class="ov-btn"><i class="bi bi-arrow-up-right"></i></a></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Motion Graphics / Video Editing</span>
+                        <h4>AI Advertisement</h4>
+                        <p>An innovative AI-powered advertisement combining creative motion graphics with compelling visual storytelling.</p>
+                        <a href="https://drive.google.com/file/d/1i3o9_PSyKDnSw_AWek-OD2GpTmufWRFQ/view?usp=drive_link" target="_blank" class="plink">View Project <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="col-md-6 col-lg-4 pi reveal d2" data-cat="graphic-design">
+                <div class="pcard">
+                    <div class="pthumb">
+                        <div class="ph" style="background:linear-gradient(135deg,var(--rose-light),var(--beige));color:var(--dusty-rose)"><i class="bi bi-credit-card-2-front"></i><span>Graphic Design</span></div>
+                        <div class="ov"><a href="https://drive.google.com/file/d/1_08d2Kytua9KFj7Wv9YoJE0_6s--zyZs/view?usp=drive_link" target="_blank" class="ov-btn"><i class="bi bi-arrow-up-right"></i></a></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Graphic Design</span>
+                        <h4>Business Card Mockup</h4>
+                        <p>Professional business card mockup featuring elegant typography and sophisticated branding elements.</p>
+                        <a href="https://drive.google.com/file/d/1_08d2Kytua9KFj7Wv9YoJE0_6s--zyZs/view?usp=drive_link" target="_blank" class="plink">View Project <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="col-md-6 col-lg-4 pi reveal d3" data-cat="sketching">
+                <div class="pcard">
+                    <div class="pthumb">
+                        <div class="ph" style="background:linear-gradient(135deg,var(--sage-light),var(--beige));color:var(--sage)"><i class="bi bi-brush"></i><span>Sketching</span></div>
+                        <div class="ov"><a href="https://drive.google.com/file/d/16PDpbTWUSN6enNMWdKpE05vo2g4-ZY53/view?usp=drive_link" target="_blank" class="ov-btn"><i class="bi bi-arrow-up-right"></i></a></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Sketching & Painting</span>
+                        <h4>Character Design</h4>
+                        <p>Original character design showcasing artistic skills in sketching, proportion, and creative development.</p>
+                        <a href="https://drive.google.com/file/d/16PDpbTWUSN6enNMWdKpE05vo2g4-ZY53/view?usp=drive_link" target="_blank" class="plink">View Project <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="col-md-6 col-lg-4 pi reveal d1" data-cat="animation">
+                <div class="pcard">
+                    <div class="pthumb">
+                        <div class="ph" style="background:linear-gradient(135deg,var(--dusty-rose),var(--rose-light));color:#fff"><i class="bi bi-eye"></i><span>2D Animation</span></div>
+                        <div class="ov"><a href="https://drive.google.com/file/d/1nApKpkvr4zEixw6-yFOEiaDizglRDmQB/view?usp=drive_link" target="_blank" class="ov-btn"><i class="bi bi-arrow-up-right"></i></a></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">2D Animation</span>
+                        <h4>Eye Animation</h4>
+                        <p>Detailed frame-by-frame eye animation demonstrating smooth timing and expressive character animation.</p>
+                        <a href="https://drive.google.com/file/d/1nApKpkvr4zEixw6-yFOEiaDizglRDmQB/view?usp=drive_link" target="_blank" class="plink">View Project <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="col-md-6 col-lg-4 pi reveal d2" data-cat="graphic-design">
+                <div class="pcard">
+                    <div class="pthumb">
+                        <div class="ph" style="background:linear-gradient(135deg,var(--warm-brown),var(--beige));color:#fff"><i class="bi bi-journal-richtext"></i><span>Graphic Design</span></div>
+                        <div class="ov"><a href="https://drive.google.com/file/d/15zwax2lKgXTFYDZTQdtO89osAOWFkvwn/view?usp=drive_link" target="_blank" class="ov-btn"><i class="bi bi-arrow-up-right"></i></a></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Graphic Design</span>
+                        <h4>Magazine Cover Design</h4>
+                        <p>Visually striking magazine cover with creative typography, color harmony, and editorial layout principles.</p>
+                        <a href="https://drive.google.com/file/d/15zwax2lKgXTFYDZTQdtO89osAOWFkvwn/view?usp=drive_link" target="_blank" class="plink">View Project <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="col-md-6 col-lg-4 pi reveal d3" data-cat="graphic-design">
+                <div class="pcard">
+                    <div class="pthumb">
+                        <div class="ph" style="background:linear-gradient(135deg,var(--rose-light),var(--sage-light));color:var(--warm-brown)"><i class="bi bi-image"></i><span>Graphic Design</span></div>
+                        <div class="ov"><a href="https://drive.google.com/file/d/1173IkxcmFETmpynDTIEil-o5ifnAek_5/view?usp=drive_link" target="_blank" class="ov-btn"><i class="bi bi-arrow-up-right"></i></a></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Graphic Design</span>
+                        <h4>Cupcake Poster Design</h4>
+                        <p>Delightful and colorful poster showcasing skills in product advertising, layout, and visual appeal.</p>
+                        <a href="https://drive.google.com/file/d/1173IkxcmFETmpynDTIEil-o5ifnAek_5/view?usp=drive_link" target="_blank" class="plink">View Project <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="col-md-6 col-lg-4 pi reveal d1" data-cat="freelance graphic-design">
+                <div class="pcard">
+                    <div class="pthumb">
+                        <div class="ph" style="background:linear-gradient(135deg,var(--beige),var(--warm-brown));color:#fff"><i class="bi bi-person-vcard"></i><span>Freelance</span></div>
+                        <div class="ov"><a href="https://drive.google.com/file/d/1XKr0Zcn6e-0mbe5XLnzO_ahGgp0msnpM/view?usp=drive_link" target="_blank" class="ov-btn"><i class="bi bi-arrow-up-right"></i></a></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Freelance / Academic Projects</span>
+                        <h4>Visiting Card Design</h4>
+                        <p>Clean and professional visiting card design demonstrating expertise in branding and print-ready design.</p>
+                        <a href="https://drive.google.com/file/d/1XKr0Zcn6e-0mbe5XLnzO_ahGgp0msnpM/view?usp=drive_link" target="_blank" class="plink">View Project <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="col-md-6 col-lg-4 pi reveal d2" data-cat="video-editing">
+                <div class="pcard">
+                    <div class="pthumb">
+                        <div class="ph" style="background:linear-gradient(135deg,#3d3428,var(--warm-brown));color:var(--rose-light)"><i class="bi bi-film"></i><span>Video Editing</span></div>
+                        <div class="ov"><a href="https://drive.google.com/file/d/1n0i2iG9pvieR79cZvVPOfHKgv6qKuoau/view?usp=drive_link" target="_blank" class="ov-btn"><i class="bi bi-arrow-up-right"></i></a></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Digital Filmmaking / Video Editing</span>
+                        <h4>Movie Trailer Editing</h4>
+                        <p>Cinematic movie trailer edit showcasing pacing, rhythm, sound design, and professional editing.</p>
+                        <a href="https://drive.google.com/file/d/1n0i2iG9pvieR79cZvVPOfHKgv6qKuoau/view?usp=drive_link" target="_blank" class="plink">View Project <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="col-md-6 col-lg-4 pi reveal d3" data-cat="graphic-design">
+                <div class="pcard">
+                    <div class="pthumb">
+                        <div class="ph" style="background:linear-gradient(135deg,var(--sage),var(--sage-light));color:#fff"><i class="bi bi-grid-3x3-gap"></i><span>Graphic Design</span></div>
+                        <div class="ov"><a href="https://drive.google.com/file/d/1RARz13bN9IkQZ9ShjUOUpT5MdLIRWHoM/view?usp=drive_link" target="_blank" class="ov-btn"><i class="bi bi-arrow-up-right"></i></a></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Graphic Design</span>
+                        <h4>Gestalt Principle Design</h4>
+                        <p>Design exploration based on Gestalt principles — visual perception, proximity, similarity, and closure.</p>
+                        <a href="https://drive.google.com/file/d/1RARz13bN9IkQZ9ShjUOUpT5MdLIRWHoM/view?usp=drive_link" target="_blank" class="plink">View Project <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 -->
+            <div class="col-md-6 col-lg-4 pi reveal d1" data-cat="vfx">
+                <div class="pcard">
+                    <div class="pthumb">
+                        <div class="ph" style="background:linear-gradient(135deg,#2d5a27,var(--sage));color:#c5e1a5"><i class="bi bi-camera-video"></i><span>VFX</span></div>
+                        <div class="ov"><a href="https://drive.google.com/file/d/1WGqI1F73Ev-zeJAxFTZXKMnYXHuyHD-L/view?usp=drive_link" target="_blank" class="ov-btn"><i class="bi bi-arrow-up-right"></i></a></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">VFX</span>
+                        <h4>Green Screen Compositing</h4>
+                        <p>VFX compositing project with chroma key, background replacement, and seamless visual integration.</p>
+                        <a href="https://drive.google.com/file/d/1WGqI1F73Ev-zeJAxFTZXKMnYXHuyHD-L/view?usp=drive_link" target="_blank" class="plink">View Project <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="container text-center">
+        <h2 class="sec-title reveal" style="margin-bottom:.8rem">Interested in Working Together?</h2>
+        <p class="reveal d1" style="color:var(--medium-text);max-width:480px;margin:0 auto 2rem;line-height:1.8">Let's collaborate and create something amazing. Feel free to reach out!</p>
+        <a href="contact.html" class="btn-main reveal d2">Get In Touch</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <h5 style="font-family:'Playfair Display',serif;font-size:1.8rem">Akshita<span style="color:var(--dusty-rose)">.</span></h5>
+                <p style="font-size:.9rem;line-height:1.8;margin-top:1rem;color:rgba(255,255,255,.6)">Animation & Motion Designer passionate about creating visual stories through creativity and cinematic expression.</p>
+                <div class="footer-social mt-3">
+                    <a href="https://youtube.com/@akshiebisht?si=EY4h-zTAUbP3O2YO" target="_blank"><i class="bi bi-youtube"></i></a>
+                    <a href="https://www.behance.net/akshitabisht3" target="_blank"><i class="bi bi-behance"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-linkedin"></i></a>
+                    <a href="#"><i class="bi bi-github"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <h5>Navigation</h5>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Me</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-4">
+                <h5>Skills</h5>
+                <ul class="footer-links">
+                    <li><a href="about.html">Motion Graphics</a></li>
+                    <li><a href="about.html">Video Editing</a></li>
+                    <li><a href="about.html">VFX & Compositing</a></li>
+                    <li><a href="about.html">Graphic Design</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-4">
+                <h5>Contact</h5>
+                <ul class="footer-links">
+                    <li><a href="mailto:akshitabisht2007@gmail.com"><i class="bi bi-envelope me-2"></i>akshitabisht2007@gmail.com</a></li>
+                    <li><a href="tel:8750637476"><i class="bi bi-phone me-2"></i>8750637476</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2025 Akshita. All rights reserved. Designed with <i class="bi bi-heart-fill" style="color:var(--dusty-rose)"></i> creativity.</p>
+        </div>
+    </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop"><i class="bi bi-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+window.addEventListener('scroll',()=>{
+    document.getElementById('mainNav').classList.toggle('scrolled',scrollY>50);
+    document.getElementById('scrollTop').classList.toggle('visible',scrollY>400);
+});
+document.getElementById('scrollTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.querySelectorAll('.reveal').forEach(el=>{
+    const obs=new IntersectionObserver(([e])=>{if(e.isIntersecting){el.classList.add('active');obs.unobserve(el)}},{threshold:.12});
+    obs.observe(el);
+});
+
+// Filter
+document.querySelectorAll('.fbtn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+        btn.classList.add('on');
+        const f=btn.dataset.f;
+        document.querySelectorAll('.pi').forEach(item=>{
+            if(f==='all'||item.dataset.cat.includes(f)){item.classList.remove('hide');item.style.display=''}
+            else{item.classList.add('hide');item.style.display='none'}
+        });
+    });
+});
+</script>
+</body>
+</html>
